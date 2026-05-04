@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TT Downloader</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="gradient-bg">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <h1><i class="fab fa-tiktok"></i> TT Downloader</h1>
+                <p>Download Video TikTok Tanpa Watermark - Gratis & Cepat</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <div class="container">
+                <!-- Download Form -->
+                <div class="download-card">
+                    <div class="input-group">
+                        <input type="url" id="tiktokUrl" placeholder="Paste link TikTok di sini..." required>
+                        <button id="downloadBtn" onclick="fetchTikTokData()">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                    <div class="supported-links">
+                        <small><i class="fas fa-info-circle"></i> Contoh: vm.tiktok.com, tiktok.com/@user/video/...</small>
+                    </div>
+                </div>
+
+                <!-- Loading -->
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Mengambil data video...</p>
+                </div>
+
+                <!-- Result -->
+                <div id="result" class="result hidden"></div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2024 TT Downloader. Gratis selamanya!</p>
+            </div>
+        </footer>
+
+        <!-- Admin Modal -->
+        <div id="adminModal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close" onclick="closeAdminModal()">&times;</span>
+                <h2><i class="fas fa-cog"></i> Admin Panel</h2>
+                <div id="adminForm">
+                    <input type="password" id="adminPass" placeholder="Masukkan password admin">
+                    <button onclick="checkAdmin()">Masuk</button>
+                </div>
+                <div id="adminPanel" class="hidden">
+                    <h3>Ubah API Endpoint</h3>
+                    <input type="url" id="newApiUrl" placeholder="https://api.example.com/tiktok">
+                    <button onclick="updateApi()">Update API</button>
+                    <p id="currentApi">API Saat ini: <span id="apiDisplay"></span></p>
+                    <button onclick="logoutAdmin()" class="logout-btn">Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
